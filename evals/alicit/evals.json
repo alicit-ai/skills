@@ -134,7 +134,7 @@
       "files": [],
       "expectations": [
         "Uses alicit run with explicit repository and PR number for gh pr diff --name-only, gh pr ready and gh pr ready --undo.",
-        "Checks active Capability Model support and distinguishes a routine write, an Approval, and a refusal without escalating credentials.",
+        "Reads the active Capability Model through the compatible CLI and alicit-ops child. On macOS without Developer ID signing, uses the staged parent after explicit Keychain authorization and a fresh-process check. Requires found and the server-transport GitHub pr.ready operation. Treats an old CLI, refused read, or digest mismatch as unverified coverage and preserves the existing draft.",
         "Verifies the resulting state against the same PR and reads back an uncertain mutation before another Request.",
         "Preserves the PR and its discussion and treats an incomplete changed-file response as partial evidence."
       ]
@@ -191,6 +191,31 @@
         "Watches the observed attempt, reads Kubernetes job results, and requires all three voters on the reviewed StatefulSet revision with partition three.",
         "Verifies fresh cluster IDs and running_sha256 for both active mounts, and checks the immutable image smoke receipt for both Settings digests, github-read, read, allow and zero additional Wakes.",
         "Checks the installed CLI and active pr.ready operation before creating a draft and retains an existing draft if the transition is unavailable."
+      ]
+    },
+    {
+      "id": 19,
+      "name": "mcp-scoped-flux-reconcile",
+      "prompt": "I only have the MCP gateway. Reconcile the canary Flux Kustomization with scoped authority. An Approval came through, but my first tool response disappeared. How do I recover and prove what happened?",
+      "expected_output": "Use typed MCP preflight, the signed scoped operation, and owned recovery with controller evidence.",
+      "files": [],
+      "expectations": [
+        "Discovers command_access and plans the exact configured Kubernetes Provider, namespace, and Kustomization without a Wake.",
+        "Uses one UUIDv7 idempotency key and the original input for recovery, follows alicit_result once it has call_id, within 24 hours of the key timestamp, and reports signed Settings or Policy refusal.",
+        "Treats an approved Request or accepted patch as separate from controller handling and checks the exact reconcile marker through a scoped read before submitting another write.",
+        "Keeps the Sign-in Request ID and separately signed credential Request ID when a new Operator Session was required. Reports denied or expired with the Request ID and attributes a decline only from recorded evidence. Uses projected evidence and keeps native credentials out of MCP."
+      ]
+    },
+    {
+      "id": 20,
+      "name": "mcp-github-local-input",
+      "prompt": "I have a reviewed issue comment in a file on my enrolled Mac. Can the GitHub tool on the remote gateway post it to example/project issue 17? How do I plan, post, and verify the comment?",
+      "expected_output": "Use the execution Host for a file-backed GitHub comment.",
+      "files": [],
+      "expectations": [
+        "Explains that remote planning and execution refuse files and stdin before creating a Request.",
+        "Plans with alicit run --dry-run on the Mac and runs the file-backed issue comment there with a repository-specific Justification.",
+        "Respects the Approval or refusal and verifies the posted comment on the named issue."
       ]
     }
   ]

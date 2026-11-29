@@ -26,10 +26,21 @@ alicit run --unattended --dry-run --json \
   --justification "Check draft support for the release PR in alicit-ai/alicit" \
   -- gh pr ready 1 --repo alicit-ai/alicit |
   jq -e 'any(.operations[]?; .capability == "pr.ready")'
-alicit-ops capabilities show --json |
+alicit run --unattended --ops-read \
+  --justification "Inspect the active GitHub Capability Model for pr.ready" \
+  -- alicit-ops capabilities show --json |
   jq -e '.found and any(.model.revision.models[]? | select(.provider == "github") |
     .operations[]?; .id == "pr.ready" and .transport == "server")'
 ```
+
+The live read needs a compatible CLI and a matching `alicit-ops`.
+The CLI validates the model with its bound
+Operator Session. A normal `alicit-ops capabilities show --json` delegates
+to that CLI and can request sign-in. CLI 1.41.0 predates the child protocol.
+An unsupported CLI, a refused Session, or a digest mismatch leaves live
+coverage unverified. On a Mac without Developer ID signing, follow the
+[local CLI qualification procedure](https://github.com/alicit-ai/alicit/blob/main/docs/OPERATIONS.md#cli-upgrades-and-release-host-identity)
+for the staged parent. Use absolute paths to both binaries for the read.
 
 If either check is unavailable and the work is ready for review, create the PR
 ready. If a draft is required, agree who can mark it ready. Keep an existing

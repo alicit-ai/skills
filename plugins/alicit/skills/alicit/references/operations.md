@@ -41,7 +41,7 @@ before any signed activation.
 |---|---|
 | `alicit-ops settings` | Read effective Settings, inspect or edit a draft, and request signed activation. See [Settings policy](https://github.com/alicit-ai/alicit/blob/main/docs/OPERATIONS.md#settings-policy-adr-0107) and [exec overrides](kubernetes-exec.md). |
 | `alicit-ops policy` | Test or digest Cedar locally and request activation of a reviewed Policy revision. See [Cedar activation](https://github.com/alicit-ai/alicit/blob/main/docs/OPERATIONS.md#web-cedar-activation-adr-0132). |
-| `alicit-ops capabilities` | Read, digest, and activate a reviewed Capability Model. Discover live coverage before planning execution. |
+| `alicit-ops capabilities` | Use `capabilities show --json` to inspect live coverage through the installed CLI. Check `found`, the digest, generation and Provider operation. Digest a candidate locally or request signed activation separately. |
 | `alicit-ops tenants` | Inspect Tenant Membership and Provider visibility. Use the reviewed Operator flow for changes. |
 | `alicit-ops signing` | Manage or verify the Signing Record using the [TestFlight runbook](https://github.com/alicit-ai/alicit/blob/main/docs/OPERATIONS.md#testflight-release). |
 | `alicit-ops testflight` | Release, assign a processed build, or work with TestFlight feedback. Hold a backend-dependent Release PR until the serving Vault digest and populated signed smoke are verified. For a timed-out workflow, follow [ordinary upload reconciliation](https://github.com/alicit-ai/alicit/blob/main/docs/OPERATIONS.md#reconcile-an-ordinary-testflight-upload) using the reserved source, app, version and build. Verify processing and Internal visibility, and finish assignment without another upload when Apple received the build. |
@@ -52,14 +52,15 @@ Use the Approver for signed decisions and History revocation of a live Invocatio
 ## Remote MCP
 
 The gateway exposes the following prefixed tools. The remote server has no
-local workspace and returns no credentials. Use the execution host for local
-Git, native commands, and Operator writes. Check the tool schema and deployed
-version before using a source feature.
+local workspace and returns projected results. Use the execution Host for
+local Git, workspace files, interactive streams, and Operator writes. Check
+the tool schema and deployed version before using a source feature.
 
 | Tool | Use |
 |---|---|
 | `alicit_plan` | Plan a proposed run with no Request or Wake. Complete the local checks if the plan says the execution host is required. |
-| `alicit_discover` | Read configured access. This can start a Sign-in Request if the remote session is missing. Use local catalog discovery for a strict no-Wake task. |
+| `alicit_discover` | Pass `scope: command_access` for wake-free typed tool discovery. Configured access discovery can start a Sign-in Request. |
+| `alicit_aws`, `alicit_bao`, `alicit_kubectl`, `alicit_flux` | Plan or execute published native operations against one configured destination. |
 | `alicit_github` | Run one covered GitHub command with remote-supported authority. Use the local reviewed merge route for merges. |
 | `alicit_result` | Resume a pending call by `call_id`. Keep polling the same call rather than submitting another operation. |
 | `alicit_cancel` | Cancel a call by `call_id`. Read back any possible effect if the command had already started. |
@@ -67,3 +68,29 @@ version before using a source feature.
 | `alicit_diagnostics` | Read sanitized diagnostics, optionally by `trace_id`. |
 | `alicit_settings` | Read active Settings, including signed overrides when the server exposes them. A missing session can start a Sign-in Request. |
 | `alicit_catalog` | Inspect the Settings resource catalogue, including GitHub action decisions. It uses the remote Operator Session. For local access discovery without a Wake, use `alicit doctor --catalog` on the enrolled host. |
+
+For GitHub calls, pass issue or pull request text inline with `--body`.
+When a body, attachment, or typed API field comes from a file or stdin, plan
+and run the command on the execution Host that owns the input. The MCP planner
+and GitHub tool refuse these inputs before a Request. Read back the issue or
+pull request on the named repository after an approved write.
+
+On a Host advertising typed commands, call the family with `mode: plan`, an `operation`, and
+the exact `target`. The result identifies Requested Access. Change to
+`mode: execute` and supply a reviewable Justification to make the Request.
+The alicit Vault checks the signed MCP command grant and Policy. A refusal
+ends the attempt. Report its reason and the exact destination.
+
+For Flux reconcile, generate a UUIDv7 `idempotency_key` once. Use the same
+input and key if the initial response is lost, then follow `alicit_result`
+with the `call_id`. For `outcome_unknown`, check the marker with a separate
+`get_kustomization` call on the same target using `reconcile_call_id`. Use
+`reconcile_observed` as controller evidence and inspect `ready` separately.
+Keep both the Sign-in Request ID (when the Host needs a Session) and the
+credential Request ID for Approval evidence. An enrolled Host reports
+`denied` when the issuer denies access and `expired` when the decision window
+closes. Report the Request ID and consult its recorded outcome before
+attributing a denial to the Operator. The UUIDv7 timestamp starts a 24-hour
+window for same-key retries, result, and cancel. Read the
+[MCP command specification](https://github.com/alicit-ai/alicit/blob/main/docs/specs/mcp-command-parity.md)
+for the exact fields and retention.
