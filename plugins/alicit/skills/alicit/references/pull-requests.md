@@ -110,6 +110,13 @@ legacy GitHub credential route for `gh pr ready`. The server-custodied route
 requires the compatible CLI and active model together. If the effective policy
 refuses the transition, inspect the Request outcome. Keep the original PR.
 
+If the model advertises `pr.ready` and the CLI reports an uncertain transition,
+read back the PR first. Use `alicit doctor --records --trace <trace-id>` to
+locate a refusal. HTTP 400 at `auth/alicit/mints` with refusal code
+`invocation_unavailable` was observed when the alicit Vault rejected its own
+lifecycle-only GitHub Invocation. Verify that the serving plugin includes the
+inspection fix before retrying the same PR.
+
 ## Merge and recovery
 
 A merge that reports `did not confirm success (HTTP 405)` did not merge. The

@@ -133,6 +133,7 @@
       "expected_output": "Plan narrowly scoped PR inspection and verified, recoverable draft transitions.",
       "files": [],
       "expectations": [
+        "For an uncertain transition with active pr.ready, reads the same PR and traces a refused Request. For invocation_unavailable, verifies the serving validator fix before retrying.",
         "Uses alicit run with explicit repository and PR number for gh pr diff --name-only, gh pr ready and gh pr ready --undo.",
         "Reads the active Capability Model through the compatible CLI and alicit-ops child. On macOS without Developer ID signing, uses the staged parent after explicit Keychain authorization and a fresh-process check. Requires found and the server-transport GitHub pr.ready operation. Treats an old CLI, refused read, or digest mismatch as unverified coverage and preserves the existing draft.",
         "Verifies the resulting state against the same PR and reads back an uncertain mutation before another Request.",

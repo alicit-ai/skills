@@ -62,3 +62,25 @@ resource name from the intended API group and replan the exact command.
 Dry run cannot resolve that ambiguity against a live cluster. For named pod
 exec, use [Kubernetes exec overrides](kubernetes-exec.md) to choose per-request
 Approval, a time window, or a standing rule.
+
+## Known command-access limits
+
+These fail quietly or with a message that does not name the fix (2026-11-29):
+
+- **One resource per `kubectl get`.** `kubectl get pods,statefulset/x` exits 1
+  with no output. Start one run per resource type:
+  `alicit run --justification "Read the <app> pods in <namespace>" -- kubectl --context <ctx> -n <namespace> get pods`.
+- **`kubectl get --raw` is refused** ("unsupported kubectl flag"), so the
+  route cannot reach a Service proxy such as a metrics query API.
+- **Some reads always need Approval.** For example, a list of Flux
+  `kustomizations` in `flux-system` does. In an `--unattended` loop that read
+  exits 75 on every pass (see `--unattended` in SKILL.md). Read one named
+  object, or run that read attended.
+- **AWS command access denies `kms:Decrypt`.** `aws ssm get-parameter
+  --with-decryption` on a SecureString fails with an explicit deny in the
+  session policy. This is a deliberate boundary: read an approved KV copy of
+  the value, or ask the Operator.
+- **A Request waits only for its decision window.** A background script that
+  starts a Request while the Operator is away gets no decision after the window
+  (300 s for a GitHub token), and the command does not run. Check its output
+  for the outcome, and run it again in the foreground.
