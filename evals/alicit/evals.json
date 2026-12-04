@@ -93,13 +93,14 @@
     {
       "id": 8,
       "name": "testflight-assignment",
-      "prompt": "The ordinary TestFlight workflow timed out during upload. How do we recover without uploading the same release twice?",
+      "prompt": "The ordinary TestFlight workflow timed out during upload and PostHog symbol uploads are disabled. How do we recover and prove delivery?",
       "expected_output": "Use the pending attempt record to reconcile the exact upload, then finish with assignment only when Apple received the build.",
       "files": [],
       "expectations": [
         "Checks the held attempt's app ID, source SHA, version and selected build number before inspecting App Store Connect.",
         "Keeps the hold when transport is uncertain and uses assignment-only recovery when Apple received the exact build.",
-        "Confirms the processed build is visible to Internal testers."
+        "Confirms the processed build is visible to Internal testers.",
+        "Skips PostHog credential requests and symbol uploads during recovery when symbol uploads are disabled."
       ]
     },
     {
