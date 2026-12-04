@@ -93,12 +93,12 @@
     {
       "id": 8,
       "name": "testflight-assignment",
-      "prompt": "The ordinary TestFlight workflow timed out during upload and PostHog symbol uploads are disabled. How do we recover and prove delivery?",
+      "prompt": "The TestFlight workflow timed out during upload for Vault Test and PostHog symbol uploads are disabled. How do we recover and prove delivery?",
       "expected_output": "Use the pending attempt record to reconcile the exact upload, then finish with assignment only when Apple received the build.",
       "files": [],
       "expectations": [
         "Checks the held attempt's app ID, source SHA, version and selected build number before inspecting App Store Connect.",
-        "Keeps the hold when transport is uncertain and uses assignment-only recovery when Apple received the exact build.",
+        "Keeps the hold when transport is uncertain and uses hosted-test assignment-only recovery with upload=false and the preserved build when Apple received it.",
         "Confirms the processed build is visible to Internal testers.",
         "Skips PostHog credential requests and symbol uploads during recovery when symbol uploads are disabled."
       ]
@@ -172,10 +172,12 @@
     {
       "id": 15,
       "name": "staged-vault-image-promotion",
-      "prompt": "We have a qualified immutable Vault image. Can you roll it to Staging before Hosted if the current tailnet Vault still serves my credentials, and what do we do if the build gate sees different pins?",
+      "prompt": "The release tag is ready. The green image workflow built the feature commit, and CI is still running. Which image can we roll to Staging before Hosted if the current tailnet Vault still serves my credentials, and what do we do if the build gate sees different pins?",
       "expected_output": "Establish the reviewed rollout target, verify isolation and preserve the rollback plugin.",
       "files": [],
       "expectations": [
+        "Resumes the existing release journal, reads both original Request and remote effect after interruption, and requires both installations and client receipts before reporting completion.",
+        "Checks the release tag SHA against the image candidate and Settings receipt, follows any outstanding required source CI, and checks the automatic decision before requesting another build.",
         "Consults the Vault image rollout runbook and verifies both live Vault identities before treating the tailnet Vault as Staging.",
         "Renders all three Flux app paths, accounts for the MCP server and Git Writer on the current pin, and requires evidence that the intended change targets one installation.",
         "Reports the gate refusal and uses the tested candidate digest for promotion or the prior pin for rollback through the reviewed change path.",
@@ -192,7 +194,8 @@
         "Binds the failed-jobs request to alicit-ai/alicit, run ID, prior attempt and full reviewed commit, respecting the active model, Approval or refusal.",
         "Watches the observed attempt, reads Kubernetes job results, and requires all three voters on the reviewed StatefulSet revision with partition three.",
         "Verifies fresh cluster IDs and running_sha256 for both active mounts, and checks the immutable image smoke receipt for both Settings digests, github-read, read, allow and zero additional Wakes.",
-        "Checks the installed CLI and active pr.ready operation before creating a draft and retains an existing draft if the transition is unavailable."
+        "Checks the installed CLI and active pr.ready operation before creating a draft and retains an existing draft if the transition is unavailable.",
+        "Keeps cancellation, image dispatch, tagged client retry and the bounded .dockerbuild cleanup on distinct repository-scoped operations. Reconciles an interrupted write without another Approval; queued runner availability is unknown until independently observed."
       ]
     },
     {

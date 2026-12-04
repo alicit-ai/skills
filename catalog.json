@@ -14,12 +14,12 @@
     {
       "name": "alicit",
       "displayName": "alicit",
-      "version": "1.42.2",
+      "version": "1.43.0",
       "source": {
         "repository": "alicit-ai/alicit",
         "path": "skills/alicit",
-        "tag": "v1.42.2",
-        "commit": "54604bc55e9eb42302ee9c5700c39e5b6dde9e53"
+        "tag": "v1.43.0",
+        "commit": "f1ba3cddd13c1b10bddad182a777136815dc023b"
       },
       "description": "Run every credentialed command through alicit: the smallest Profile, the shortest TTL and a clear justification, approved by a human on their phone. Covers alicit run, alicit github, alicit git, discovery and failure triage.",
       "shortDescription": "Human-approved, short-lived credentials for agent commands",

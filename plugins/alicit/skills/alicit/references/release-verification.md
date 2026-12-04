@@ -4,6 +4,14 @@ Use the checkout at the reviewed commit. Record the repository, full commit,
 CI run ID and attempt, installation namespace, expected StatefulSet revision,
 cluster ID and serving plugin SHA-256 from the reviewed release record.
 
+For an enrolled host running automatic release delivery, start with the
+tag's `~/.local/share/alicit/release-delivery/<tag>/status.md`. Read the
+journal for its immutable identities, exact pin PRs and Request IDs. The
+worker resumes after interruption. Inspect an uncertain effect using the
+original Request and the remote result before another write. Deployment,
+client publication and a processed Internal assignment have separate receipts.
+See [release delivery](https://github.com/alicit-ai/alicit/blob/main/docs/OPERATIONS.md#resume-a-release-on-the-enrolled-host).
+
 ## Verify the running mount
 
 Run this for both `alicit` and `alicit-hosted`, using each installation's own
@@ -51,3 +59,16 @@ the same run, attempt and target revision. Its result records the Kubernetes
 jobs and their source attempt, three Ready and updated voters on the requested
 revision, and the final partition of three. On timeout or denial, keep the
 last evidence and report the outstanding condition.
+
+### Recover or stop one Actions run
+
+Discover the active Capability Model and dry-run the exact command on the enrolled host. For the following operations, use a profile-free `alicit run --justification` that names `alicit-ai/alicit`. Each operation carries its own Policy decision.
+
+| Command after `--` | Required evidence |
+| --- | --- |
+| `gh run cancel RUN --repo alicit-ai/alicit --attempt N --match-head-commit SHA` | A failed contracts or changes job in the same active CI attempt. Queued jobs alone have unknown runner availability. |
+| `gh workflow run build-openbao-plugin.yml --repo alicit-ai/alicit --match-head-commit SHA` | The latest qualified main push at that SHA. Read back the candidate SHA and qualified digest from the workflow. |
+| `gh run retry-clients RUN --repo alicit-ai/alicit --attempt N --match-head-commit SHA` | A failed tagged Apple job. The release worker first checks the exact local upload receipt and reconciles the subsequent attempt. |
+| `gh run delete-artifacts RUN --repo alicit-ai/alicit --attempt N --match-head-commit SHA --artifact-ids IDS` | One through sixteen sorted numeric IDs, each a Docker build record of the same completed run. After a partial result, read every original artifact ID before another decision. |
+
+A denial, changed target or unavailable signed model ends the attempt. Retain the original Request for an unknown result. For a skills repository PR, use the exact-head controlled PR merge with that repository named in the Justification. Its contents and pull-request authority is restricted to that repository.
