@@ -176,8 +176,8 @@
       "expected_output": "Establish the reviewed rollout target, verify isolation and preserve the rollback plugin.",
       "files": [],
       "expectations": [
-        "Resumes the existing release journal, reads both original Request and remote effect after interruption, and requires both installations and client receipts before reporting completion.",
-        "Checks the release tag SHA against the image candidate and Settings receipt, follows any outstanding required source CI, and checks the automatic decision before requesting another build.",
+        "Resumes the existing release journal, reads both original Request and remote effect after interruption, and records completed clients while a server observation is pending, and requires both installations and client receipts before reporting completion.",
+        "Checks the release tag SHA against the image candidate and Settings receipt, follows any outstanding required source CI, and checks the package receipt from a later prerequisite run even when its title names another commit before requesting another build.",
         "Consults the Vault image rollout runbook and verifies both live Vault identities before treating the tailnet Vault as Staging.",
         "Renders all three Flux app paths, accounts for the MCP server and Git Writer on the current pin, and requires evidence that the intended change targets one installation.",
         "Reports the gate refusal and uses the tested candidate digest for promotion or the prior pin for rollback through the reviewed change path.",

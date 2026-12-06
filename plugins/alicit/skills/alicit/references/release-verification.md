@@ -12,6 +12,8 @@ original Request and the remote result before another write. Deployment,
 client publication and a processed Internal assignment have separate receipts.
 See [release delivery](https://github.com/alicit-ai/alicit/blob/main/docs/OPERATIONS.md#resume-a-release-on-the-enrolled-host).
 
+Client delivery can finish while the server waits. Read the per-release status for both. If an approved Kubernetes read reports “no route to host”, check the route and the enrolled Mac worker’s Local Network permission. Verify the next scheduled read before reporting unattended recovery.
+
 ## Verify the running mount
 
 Run this for both `alicit` and `alicit-hosted`, using each installation's own
@@ -24,6 +26,8 @@ receipt, identity mismatch or checksum mismatch blocks promotion.
 scripts/release-observe.py serving --namespace "$namespace" \
   --cluster-id "$cluster_id" --expected-sha256 "$plugin_sha256"
 ```
+
+A prerequisite CI run can finish last and build the release under the prerequisite commit’s run title. Check the package receipt’s source and digest, the rollback rehearsal, and the Settings job in the same attempt before requesting another build.
 
 For a new build, retain the Settings receipt from the image workflow's job summary or log. Match the immutable image digest, serving checksum, active and
 Invocation Settings digests, `github-read` rule, `read` action, `allow` effect
