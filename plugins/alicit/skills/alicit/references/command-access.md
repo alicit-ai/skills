@@ -65,13 +65,25 @@ Approval, a time window, or a standing rule.
 
 ## Known command-access limits
 
-These fail quietly or with a message that does not name the fix (2026-11-29):
+These fail quietly or with a message that does not name the fix (2026-12-06):
 
 - **One resource per `kubectl get`.** `kubectl get pods,statefulset/x` exits 1
   with no output. Start one run per resource type:
   `alicit run --justification "Read the <app> pods in <namespace>" -- kubectl --context <ctx> -n <namespace> get pods`.
 - **`kubectl get --raw` is refused** ("unsupported kubectl flag"), so the
   route cannot reach a Service proxy such as a metrics query API.
+- **`kubectl annotate` is refused** ("unsupported kubectl operation"). Set an
+  annotation with a merge patch:
+  `alicit run --justification "Annotate <kind>/<name> in <namespace>" -- kubectl --context <ctx> -n <namespace> patch <kind> <name> --type merge -p '{"metadata":{"annotations":{"<key>":"<value>"}}}'`.
+- **`kubectl create secret --from-file`, `--from-literal` and
+  `--from-env-file` are refused** ("unsupported kubectl flag"). Build the
+  Secret manifest from a pipe and send it with `kubectl create -f -`, so the
+  secret value is not written to disk.
+- **No route reads a 1Password document file.** The `onepassword` Provider is
+  a separate route and is not covered here. `op document get` needs the
+  Operator's 1Password prompt on the Operator's computer, and it fails with
+  "authorization timeout" when nobody answers it. Plan that step for when the
+  Operator is present.
 - **Some reads always need Approval.** For example, a list of Flux
   `kustomizations` in `flux-system` does. In an `--unattended` loop that read
   exits 75 on every pass (see `--unattended` in SKILL.md). Read one named
