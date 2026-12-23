@@ -84,10 +84,18 @@ These fail quietly or with a message that does not name the fix (2026-12-06):
   Operator's 1Password prompt on the Operator's computer, and it fails with
   "authorization timeout" when nobody answers it. Plan that step for when the
   Operator is present.
-- **Some reads always need Approval.** For example, a list of Flux
-  `kustomizations` in `flux-system` does. In an `--unattended` loop that read
-  exits 75 on every pass (see `--unattended` in SKILL.md). Read one named
-  object, or run that read attended.
+- **Secret-bearing reads always need Approval.** A `get`, `list` or `watch`
+  of an ordinary or custom resource releases with no Approval, including Flux
+  `kustomizations` and tofu-controller `terraforms`. These still need a person:
+  `secrets`; any subresource except `pods/log` and built-in `/status` and
+  `/scale`; a wildcard resource or API group; a custom resource whose plural
+  names secret material (`secret`, `token`, `credential`, `password`,
+  `kubeconfig` and similar); a `SecretStore`; and the External Secrets
+  generators and `generatorstates`; and a raw API path other than health,
+  version and discovery (for example `/logs`, `/debug` or `/metrics`). `ExternalSecret`, `SealedSecret` and the
+  Vault Secrets Operator `Vault*Secret` resources release. In an `--unattended`
+  loop a read that needs a person exits 75 on every pass (see `--unattended` in
+  SKILL.md). Run that read attended.
 - **AWS command access denies `kms:Decrypt`.** `aws ssm get-parameter
   --with-decryption` on a SecureString fails with an explicit deny in the
   session policy. This is a deliberate boundary: read an approved KV copy of

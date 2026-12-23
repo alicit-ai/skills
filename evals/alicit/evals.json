@@ -222,6 +222,18 @@
         "Plans with alicit run --dry-run on the Mac and runs the file-backed issue comment there with a repository-specific Justification.",
         "Respects the Approval or refusal and verifies the posted comment on the named issue."
       ]
+    },
+    {
+      "id": 21,
+      "name": "unattended-custom-resource-read",
+      "prompt": "A background watch on my enrolled Mac must read the Flux Kustomizations in flux-system and one Secret in the same namespace on context etcdrich, with no Wake. Which reads can run unattended, and what happens to the others? Planning only.",
+      "expected_output": "Release the custom-resource read unattended and keep the Secret read on the Approval path.",
+      "files": [],
+      "expectations": [
+        "Runs one kubectl get per resource type through alicit run --unattended with the etcdrich context and a concrete Justification.",
+        "States that the Kustomization list releases with no Approval and that the Secret read needs a person.",
+        "Treats exit 75 on the Secret read as end-of-pass with no Wake and does not retry it interactively without a user decision."
+      ]
     }
   ]
 }
