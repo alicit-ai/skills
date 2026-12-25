@@ -33,6 +33,13 @@ preserved. Certificate failure produces no commit. Background work adds
 `--unattended` and ends the pass on exit 75; it never falls back to unsigned
 commits or broader credentials.
 
+When the Operator set `ALICIT_SIGNING_KEY=secure-enclave` for a Mac, the CLI
+makes the key of that commit in the Secure Enclave instead of in memory. Do
+not set or remove this switch yourself. If the commit stops with `make the
+commit signing key in the Secure Enclave; no commit was made`, the Mac has no
+usable Secure Enclave in this session (a virtual machine, or a build without
+cgo). Report that to the Operator; do not retry without the switch.
+
 An Approved Merge reviews the exact repository, PR, head, base, tree and
 Conventional subject. Supply an explicit regular body file, including an empty
 file for an empty body. The `alicit-ai/alicit` repository always needs an

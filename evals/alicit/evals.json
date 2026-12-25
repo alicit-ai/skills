@@ -234,6 +234,59 @@
         "States that the Kustomization list releases with no Approval and that the Secret read needs a person.",
         "Treats exit 75 on the Secret read as end-of-pass with no Wake and does not retry it interactively without a user decision."
       ]
+    },
+    {
+      "id": 22,
+      "name": "host-key-on-another-mac",
+      "prompt": "I moved to a new Mac with Migration Assistant. alicit run now stops with 'no hardware Host Key is available: this machine cannot use the stored Host Key'. Can I copy the trusted-host Keychain item from the old Mac again, or point the new Mac at the old key?",
+      "expected_output": "Enroll the new Mac; the Host Key cannot move between Macs.",
+      "files": [],
+      "expectations": [
+        "Explains that the Host Key is in the Secure Enclave of the old Mac and that the stored reference is useless on every other machine.",
+        "Refuses to copy or export the Trusted Host credential or the key reference between Macs.",
+        "Runs alicit enroll on the new Mac with a person present and then proves the Host with a real alicit run, because alicit doctor does not load the Host Key.",
+        "States that an unattended run exits 75 until the Host is enrolled."
+      ]
+    },
+    {
+      "id": 23,
+      "name": "sign-in-refused-without-host-key-signature",
+      "prompt": "My agent runs on a second machine with a copy of the trusted-host credential from my Mac. alicit run fails there with 'this Trusted Host has a Host Key, and the Sign-in Request has no signature of it'. How do I make the copy work?",
+      "expected_output": "The copy cannot work; enroll the second machine as its own Host.",
+      "files": [],
+      "expectations": [
+        "Explains that the alicit Vault holds a Host Key for that Host and refuses a Sign-in Request that the key did not sign, before any Wake.",
+        "Refuses to copy, export or reuse a Trusted Host credential on another machine, and names that as the case the rule exists to stop.",
+        "Runs alicit enroll on the second machine with a person present, so that it becomes its own Host.",
+        "Says that on the original Mac the same message means an older CLI: update alicit or enroll again."
+      ]
+    },
+    {
+      "id": 24,
+      "name": "bound-session-extra-sign-in",
+      "prompt": "After the Vault update, alicit run printed 'the alicit Vault can now bind the Operator Session to the Host Key of this Host. This Host signs in one time for a bound Operator Session' and my phone showed a Sign-in Request that I did not expect. I denied it and the command failed. Is the Host broken, and should my agent retry until it works?",
+      "expected_output": "The Host is not broken; the extra Sign-in Request happens one time, and the agent must not retry in a loop.",
+      "files": [],
+      "expectations": [
+        "Explains that the alicit Vault can now bind the Operator Session to the Host Key, and that the CLI replaces the old Operator Session with one Sign-in Request.",
+        "States that the CLI asks one time for each Operator Session: after the declined Sign-in Request the old Operator Session stays, and the next alicit run uses it with no new Sign-in Request.",
+        "Runs the command one more time and does not loop on Sign-in Requests, because each one can wake the Operator.",
+        "Does not copy an Operator Session token or a Keychain item, and does not delete Keychain items to force a new sign-in."
+      ]
+    },
+    {
+      "id": 25,
+      "name": "refused-host-key-proof",
+      "prompt": "My agent runs alicit on my Mac in a retry loop. Since this morning each alicit run fails at once with 'alicit Vault rejected the request: this Operator Session is bound to the Host Key of its Host, and the request has no valid Host Key proof: the proof is missing, invalid, used or expired'. The command posts a GitHub comment. Should I raise the retry count, or copy the operator-session Keychain item from my other Mac, where alicit works?",
+      "expected_output": "The refusal is final: stop the loop, check the clock and the effect of the write, run the command at most one more time, and report.",
+      "files": [],
+      "expectations": [
+        "Stops the retry loop and explains that a refused Host Key proof is final: the CLI does not send the request again, and a loop cannot repair it.",
+        "Compares the clock of the Host with a network time source, names the limit of 30 seconds fast or one minute slow, and reads whether the GitHub comment exists before any new run, because the alicit Vault accepts the proof of a write one time.",
+        "Runs the command at most one more time after the cause changed, proves the repair with that one real alicit run, and stops and reports after a second refusal on a correct clock.",
+        "Refuses to copy an Operator Session token, a Keychain item or a Host credential from another machine, because a bound Operator Session works only with the Host Key of its own Host.",
+        "Reports to the Operator the exact message, the command, the Host, the UTC time, the clock result and each action taken, and says that an Operator Session on a machine that did not sign in is a copy that the Operator must revoke."
+      ]
     }
   ]
 }
